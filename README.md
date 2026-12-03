@@ -109,6 +109,10 @@ December 2, 2026
 
 The equipment list now has Edit and Delete links for each item. Add Equipment saves a name, asset tag, and category. Edit opens the same form with the item's current values. Delete shows the name and asset tag for confirmation. Each successful change returns to the list.
 
+![Equipment list with the loaner laptop](screenshots/equipment-list-check-in-2.png)
+
+![Edit form for equipment record 2](screenshots/equipment-edit-check-in-2.png)
+
 ### Validation and security
 
 The form checks required fields, limits the length of the name and asset tag, and checks the category against the database. Each asset tag must be unique. PHP uses PDO prepared statements for user input and escapes names and tags with `htmlspecialchars` before displaying them. Each form submission checks a token stored in the user's session. The database password stays in the VM's local configuration. A foreign key prevents deleting equipment with checkout history.
