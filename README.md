@@ -51,3 +51,64 @@ erDiagram
 ```
 
 `INT_UNSIGNED` means `INT UNSIGNED` in MariaDB.
+
+## Project Check-In 1
+
+Date: November 11, 2026
+
+### Project description
+
+Campus Equipment Checkout is a PHP and MariaDB application for tracking campus equipment loans. The project will let staff manage equipment, record who borrows it, and track due dates and returns. The current version lets users add equipment and view the equipment list.
+
+### Current features
+
+- Connect PHP to MariaDB using PDO.
+- View equipment stored in the database.
+- Add equipment with a name, unique asset tag, and category.
+- Load category choices from the database.
+- Check required fields and show a message for duplicate asset tags.
+- Return to the equipment list after saving.
+
+### Database schema
+
+The database has five tables: `categories`, `equipment`, `borrowers`, `staff`, and `checkouts`. Equipment belongs to a category. Each checkout links equipment, a borrower, and a staff member, with checkout, due, and return dates.
+
+There are no schema changes since week 9. The Mermaid ERD in the Data Model section and [database/schema.sql](database/schema.sql) describe the current schema. The generated `active_equipment_id` column prevents the same item from having more than one active checkout.
+
+The test data includes a Laptops category and a Dell Laptop with asset tag LAP-001. [database/sample-data.sql](database/sample-data.sql) contains this sample data.
+
+### Screenshots
+
+Database tables in phpMyAdmin (week 9 screenshot; table structure is unchanged):
+
+![Database tables in phpMyAdmin](screenshots/database-tables.png)
+
+Equipment list showing data read from MariaDB through PHP:
+
+![Equipment list](screenshots/equipment-list.png)
+
+Add Equipment form with categories loaded from MariaDB:
+
+![Add Equipment form](screenshots/add-equipment.png)
+
+### Progress summary
+
+**Complete:** The database and relationships are set up. PHP connects to MariaDB through PDO. Adding and viewing equipment work in the VM. A Dell Laptop was added through the form and appeared on the equipment list.
+
+**Not complete and known issues:** Editing and deleting equipment, borrower pages, checkout and return pages, availability search, and the overdue list are not built yet. The pages use basic HTML and still need styling. When the add form shows an error, the entered fields need to be filled in again. Staff login is not implemented.
+
+**Blockers or help needed:** No current blocker for adding and viewing equipment. Feedback on the database design and the current PDO pages would help before building the checkout features.
+
+**Next steps:** Add equipment editing and deletion, then build borrower and checkout pages. Test returns and availability, add an overdue list, and improve the page layout.
+
+## Running the current version
+
+1. Use Apache, PHP with `pdo_mysql`, and MariaDB.
+2. On a new database, import `database/schema.sql`. Do not rerun it over the existing VM tables.
+3. Optionally import `database/sample-data.sql` to add the example category and laptop.
+4. Create a MariaDB account named `equipment_app` on `localhost` with SELECT, INSERT, UPDATE, and DELETE permissions on `campus_equipment_checkout.*`.
+5. Copy the `equipment` folder into the web server document root, such as `/var/www/html/`.
+6. Copy `equipment/db.example.php` to `equipment/db.php` and replace `YOUR_PASSWORD` with the account's database password. The VM already has its working `db.php`; keep that file.
+7. Open `/equipment/` through the web server.
+
+The PHP pages follow the separate-page PDO approach from the week 11 CRUD demo. The real `db.php` is excluded from Git so the database password is not published.

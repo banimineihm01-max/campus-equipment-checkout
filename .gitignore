@@ -2,6 +2,7 @@
 .env.*
 !.env.example
 config.local.php
+equipment/db.php
 vendor/
 .DS_Store
 Thumbs.db

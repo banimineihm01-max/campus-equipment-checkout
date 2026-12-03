@@ -1,0 +1,42 @@
+<?php
+require 'db.php';
+
+$equipment = $pdo->query(
+    'SELECT equipment_id, asset_tag, name, service_status
+     FROM equipment
+     ORDER BY equipment_id'
+)->fetchAll(PDO::FETCH_ASSOC);
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Equipment Checkout</title>
+</head>
+<body>
+    <h1>Campus Equipment Checkout</h1>
+    <h2>Equipment List</h2>
+    <p><a href="create.php">Add Equipment</a></p>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>ID</th>
+            <th>Asset Tag</th>
+            <th>Name</th>
+            <th>Service Status</th>
+        </tr>
+        <?php foreach ($equipment as $item): ?>
+            <tr>
+                <td><?= (int) $item['equipment_id'] ?></td>
+                <td><?= htmlspecialchars($item['asset_tag']) ?></td>
+                <td><?= htmlspecialchars($item['name']) ?></td>
+                <td><?= htmlspecialchars($item['service_status']) ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </table>
+
+    <?php if (!$equipment): ?>
+        <p>No equipment has been added yet.</p>
+    <?php endif; ?>
+</body>
+</html>
