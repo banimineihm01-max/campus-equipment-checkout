@@ -113,13 +113,15 @@ The equipment list now has Edit and Delete links for each item. Add Equipment sa
 
 ![Edit form for equipment record 2](screenshots/equipment-edit-check-in-2.png)
 
+![Dell and loaner laptop records in phpMyAdmin](screenshots/equipment-records.png)
+
 ### Validation and security
 
 The form checks required fields, limits the length of the name and asset tag, and checks the category against the database. Each asset tag must be unique. PHP uses PDO prepared statements for user input and escapes names and tags with `htmlspecialchars` before displaying them. Each form submission checks a token stored in the user's session. The database password stays in the VM's local configuration. A foreign key prevents deleting equipment with checkout history.
 
 ### Remaining tasks
 
-Test the full equipment workflow on the VM and capture the application and database records. Finish borrower records, checkouts, returns, availability search, and the overdue list before the final presentation.
+Document the full equipment workflow on the VM. Finish borrower records, checkouts, returns, availability search, and the overdue list before the final presentation.
 
 ### Known issues
 
