@@ -101,6 +101,26 @@ Add Equipment form with categories loaded from MariaDB:
 
 **Next steps:** Add equipment editing and deletion, then build borrower and checkout pages. Test returns and availability, add an overdue list, and improve the page layout.
 
+## Project Check-In 2
+
+December 2, 2026
+
+### Equipment workflow
+
+The equipment list now has Edit and Delete links for each item. Add Equipment saves a name, asset tag, and category. Edit opens the same form with the item's current values. Delete shows the name and asset tag for confirmation. Each successful change returns to the list.
+
+### Validation and security
+
+The form checks required fields, limits the length of the name and asset tag, and checks the category against the database. Each asset tag must be unique. PHP uses PDO prepared statements for user input and escapes names and tags with `htmlspecialchars` before displaying them. Each form submission checks a token stored in the user's session. The database password stays in the VM's local configuration. A foreign key prevents deleting equipment with checkout history.
+
+### Remaining tasks
+
+Test the full equipment workflow on the VM and capture the application and database records. Finish borrower records, checkouts, returns, availability search, and the overdue list before the final presentation.
+
+### Known issues
+
+Staff login and access checks are still missing. Anyone with access to the equipment pages can change inventory. The current VM site uses HTTP.
+
 ## Running the current version
 
 1. Use Apache, PHP with `pdo_mysql`, and MariaDB.

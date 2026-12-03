@@ -1,5 +1,24 @@
 <?php
 require 'db.php';
+session_start();
+$_SESSION['token'] ??= bin2hex(random_bytes(32));
+$editing = isset($_GET['id']);
+$name = $assetTag = '';
+$categoryId = 0;
+if ($editing) {
+    $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+    $lookup = $pdo->prepare('SELECT name, asset_tag, category_id FROM equipment WHERE equipment_id = ?');
+    $lookup->execute([$id ?: 0]);
+    $item = $lookup->fetch(PDO::FETCH_ASSOC);
+    if (!$item) {
+        http_response_code(404);
+        exit('Equipment not found.');
+    }
+    $name = $item['name'];
+    $assetTag = $item['asset_tag'];
+    $categoryId = $item['category_id'];
+}
+$title = $editing ? 'Edit Equipment' : 'Add Equipment';
 
 $categories = $pdo->query(
     'SELECT category_id, name FROM categories ORDER BY name'
@@ -8,9 +27,13 @@ $categories = $pdo->query(
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name = trim($_POST['name'] ?? '');
-    $assetTag = trim($_POST['asset_tag'] ?? '');
-    $categoryId = (int) ($_POST['category_id'] ?? 0);
+    if (!is_string($_POST['token'] ?? null) || !hash_equals($_SESSION['token'], $_POST['token'])) {
+        http_response_code(403);
+        exit('Please reopen the form.');
+    }
+    $name = is_string($_POST['name'] ?? null) ? trim($_POST['name']) : '';
+    $assetTag = is_string($_POST['asset_tag'] ?? null) ? trim($_POST['asset_tag']) : '';
+    $categoryId = filter_input(INPUT_POST, 'category_id', FILTER_VALIDATE_INT);
 
     $validCategories = array_column($categories, 'category_id');
 
@@ -22,11 +45,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Choose a valid category.';
     } else {
         try {
-            $stmt = $pdo->prepare(
-                'INSERT INTO equipment (category_id, asset_tag, name)
-                 VALUES (?, ?, ?)'
-            );
-            $stmt->execute([$categoryId, $assetTag, $name]);
+            if ($editing) {
+                $stmt = $pdo->prepare('UPDATE equipment SET category_id = ?, asset_tag = ?, name = ? WHERE equipment_id = ?');
+                $stmt->execute([$categoryId, $assetTag, $name, $id]);
+            } else {
+                $stmt = $pdo->prepare('INSERT INTO equipment (category_id, asset_tag, name) VALUES (?, ?, ?)');
+                $stmt->execute([$categoryId, $assetTag, $name]);
+            }
             header('Location: index.php');
             exit;
         } catch (PDOException $e) {
@@ -41,27 +66,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Add Equipment</title>
+    <title><?= $title ?></title>
 </head>
 <body>
-    <h1>Add Equipment</h1>
+    <h1><?= $title ?></h1>
     <p><?= htmlspecialchars($error) ?></p>
     <form method="post">
+        <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
         <p>
             <label>Name:
-                <input name="name" maxlength="150" required>
+                <input name="name" value="<?= htmlspecialchars($name) ?>" maxlength="150" required>
             </label>
         </p>
         <p>
             <label>Asset Tag:
-                <input name="asset_tag" maxlength="50" required>
+                <input name="asset_tag" value="<?= htmlspecialchars($assetTag) ?>" maxlength="50" required>
             </label>
         </p>
         <p>
             <label>Category:
                 <select name="category_id" required>
                     <?php foreach ($categories as $category): ?>
-                        <option value="<?= (int) $category['category_id'] ?>">
+                        <option value="<?= (int) $category['category_id'] ?>" <?= $categoryId == $category['category_id'] ? 'selected' : '' ?>>
                             <?= htmlspecialchars($category['name']) ?>
                         </option>
                     <?php endforeach; ?>

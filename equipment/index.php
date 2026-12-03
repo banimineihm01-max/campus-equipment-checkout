@@ -24,6 +24,7 @@ $equipment = $pdo->query(
             <th>Asset Tag</th>
             <th>Name</th>
             <th>Service Status</th>
+            <th>Actions</th>
         </tr>
         <?php foreach ($equipment as $item): ?>
             <tr>
@@ -31,6 +32,8 @@ $equipment = $pdo->query(
                 <td><?= htmlspecialchars($item['asset_tag']) ?></td>
                 <td><?= htmlspecialchars($item['name']) ?></td>
                 <td><?= htmlspecialchars($item['service_status']) ?></td>
+                <td><a href="create.php?id=<?= (int) $item['equipment_id'] ?>">Edit</a>
+                    <a href="delete.php?id=<?= (int) $item['equipment_id'] ?>">Delete</a></td>
             </tr>
         <?php endforeach; ?>
     </table>
