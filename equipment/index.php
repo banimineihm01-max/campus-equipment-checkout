@@ -1,11 +1,19 @@
 <?php
-require 'db.php';
+$equipment = [];
+$error = '';
 
-$equipment = $pdo->query(
-    'SELECT equipment_id, asset_tag, name, service_status
-     FROM equipment
-     ORDER BY equipment_id'
-)->fetchAll(PDO::FETCH_ASSOC);
+try {
+    require 'db.php';
+
+    $equipment = $pdo->query(
+        'SELECT equipment_id, asset_tag, name, service_status
+         FROM equipment
+         ORDER BY equipment_id'
+    )->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    error_log('Equipment list failed: ' . $e->getMessage());
+    $error = 'Could not load the equipment list. Please try again later.';
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -17,6 +25,7 @@ $equipment = $pdo->query(
     <h1>Campus Equipment Checkout</h1>
     <h2>Equipment List</h2>
     <p><a href="create.php">Add Equipment</a></p>
+    <?php if ($error): ?><p><?= htmlspecialchars($error) ?></p><?php endif; ?>
 
     <table border="1" cellpadding="8">
         <tr>
@@ -38,7 +47,7 @@ $equipment = $pdo->query(
         <?php endforeach; ?>
     </table>
 
-    <?php if (!$equipment): ?>
+    <?php if (!$equipment && !$error): ?>
         <p>No equipment has been added yet.</p>
     <?php endif; ?>
 </body>
