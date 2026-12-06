@@ -1,4 +1,4 @@
-# Campus Equipment Checkout
+# University of Central Chicago Equipment Checkout
 
 ## Data Model
 

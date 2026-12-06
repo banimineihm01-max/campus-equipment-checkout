@@ -55,7 +55,7 @@ try {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Returns</title>
+    <title>Returns | University of Central Chicago</title>
 </head>
 <body>
     <h1>Returns</h1>

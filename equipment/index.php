@@ -19,10 +19,10 @@ try {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Campus Equipment Checkout</title>
+    <title>University of Central Chicago Equipment Checkout</title>
 </head>
 <body>
-    <h1>Campus Equipment Checkout</h1>
+    <h1>University of Central Chicago Equipment Checkout</h1>
     <h2>Equipment List</h2>
     <p><a href="create.php">Add Equipment</a> | <a href="returns.php">Returns</a></p>
     <?php if ($error): ?><p><?= htmlspecialchars($error) ?></p><?php endif; ?>
