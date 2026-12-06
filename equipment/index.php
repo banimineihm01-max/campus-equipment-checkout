@@ -24,7 +24,7 @@ try {
 <body>
     <h1>Campus Equipment Checkout</h1>
     <h2>Equipment List</h2>
-    <p><a href="create.php">Add Equipment</a></p>
+    <p><a href="create.php">Add Equipment</a> | <a href="returns.php">Returns</a></p>
     <?php if ($error): ?><p><?= htmlspecialchars($error) ?></p><?php endif; ?>
 
     <table border="1" cellpadding="8">
