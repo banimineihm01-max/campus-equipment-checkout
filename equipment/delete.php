@@ -1,7 +1,6 @@
 <?php
+require __DIR__ . '/staff-only.php';
 require 'db.php';
-session_start();
-$_SESSION['token'] ??= bin2hex(random_bytes(32));
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $stmt = $pdo->prepare('SELECT name, asset_tag FROM equipment WHERE equipment_id = ?');
 $stmt->execute([$id ?: 0]);
@@ -30,8 +29,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Delete Equipment | University of Central Chicago</title></head>
+<head><meta charset="UTF-8"><title>Delete Equipment | University of Central Chicago</title>    <link rel="stylesheet" href="style.css">
+</head>
 <body>
+<?php require __DIR__ . '/nav.php'; ?>
     <h1>Delete Equipment</h1>
     <p>Delete <?= htmlspecialchars($item['name']) ?> (<?= htmlspecialchars($item['asset_tag']) ?>)?</p>
     <?php if ($error): ?><p><?= htmlspecialchars($error) ?></p><?php endif; ?>

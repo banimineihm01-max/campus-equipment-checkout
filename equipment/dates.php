@@ -1,6 +1,6 @@
 <?php
 
-const APP_TIMEZONE = 'America/New_York';
+const APP_TIMEZONE = 'America/Chicago';
 const DEFAULT_LOAN_DAYS = 7;
 const MAX_LOAN_DAYS = 30;
 
@@ -40,16 +40,16 @@ function default_due_input(int $days = DEFAULT_LOAN_DAYS): string
 function parse_due_input(string $input, ?DateTimeImmutable $checkedOutAt = null): array
 {
     $input = trim($input);
-    if ($input === '') {
+    if ($input === '' || str_contains($input, "\0")) {
         return ['value' => null, 'error' => 'Enter a due date.'];
     }
 
     $due = null;
     foreach (['Y-m-d\TH:i', 'Y-m-d\TH:i:s', 'Y-m-d H:i', 'Y-m-d H:i:s'] as $format) {
-        $candidate = DateTimeImmutable::createFromFormat($format, $input, app_timezone());
+        $candidate = DateTimeImmutable::createFromFormat('!' . $format, $input, app_timezone());
         $errors = DateTimeImmutable::getLastErrors();
         $hasProblems = $errors && ($errors['warning_count'] > 0 || $errors['error_count'] > 0);
-        if ($candidate !== false && !$hasProblems) {
+        if ($candidate !== false && !$hasProblems && $candidate->format($format) === $input) {
             $due = $candidate;
             break;
         }

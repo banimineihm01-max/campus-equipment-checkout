@@ -1,7 +1,6 @@
 <?php
+require __DIR__ . '/staff-only.php';
 require 'db.php';
-session_start();
-$_SESSION['token'] ??= bin2hex(random_bytes(32));
 $editing = isset($_GET['id']);
 $name = $assetTag = '';
 $categoryId = 0;
@@ -67,8 +66,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <title><?= $title ?> | University of Central Chicago</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<?php require __DIR__ . '/nav.php'; ?>
     <h1><?= $title ?></h1>
     <p><?= htmlspecialchars($error) ?></p>
     <form method="post">

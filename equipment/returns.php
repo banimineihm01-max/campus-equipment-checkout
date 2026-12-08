@@ -1,12 +1,12 @@
 <?php
+require __DIR__ . '/staff-only.php';
 require 'db.php';
 require 'dates.php';
-session_start();
-$_SESSION['token'] ??= bin2hex(random_bytes(32));
 
 $error = '';
 $message = isset($_GET['returned']) ? 'Return recorded.' : '';
 $loans = [];
+$overdueOnly = isset($_GET['overdue']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!is_string($_POST['token'] ?? null) || !hash_equals($_SESSION['token'], $_POST['token'])) {
@@ -46,6 +46,9 @@ try {
          WHERE c.returned_at IS NULL
          ORDER BY c.due_at'
     )->fetchAll(PDO::FETCH_ASSOC);
+    if ($overdueOnly) {
+        $loans = array_filter($loans, fn ($loan) => is_overdue($loan['due_at'], $loan['returned_at']));
+    }
 } catch (PDOException $e) {
     error_log('Loan list failed: ' . $e->getMessage());
     $error = $error ?: 'Could not load the active loans. Please try again later.';
@@ -56,9 +59,12 @@ try {
 <head>
     <meta charset="UTF-8">
     <title>Returns | University of Central Chicago</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<?php require __DIR__ . '/nav.php'; ?>
     <h1>Returns</h1>
+    <p><a href="returns.php">All active loans</a> | <a href="returns.php?overdue=1">Overdue only</a></p>
     <p><a href="index.php">Back to Equipment List</a></p>
     <?php if ($message): ?><p><?= htmlspecialchars($message) ?></p><?php endif; ?>
     <?php if ($error): ?><p><?= htmlspecialchars($error) ?></p><?php endif; ?>

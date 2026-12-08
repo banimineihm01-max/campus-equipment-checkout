@@ -1,5 +1,14 @@
 # University of Central Chicago Equipment Checkout
 
+## Final application
+
+University of Central Chicago Equipment Checkout lets staff manage inventory and borrowers, check out items, and record returns. The app uses PHP 8.1 or newer, PDO MySQL, Apache, and MariaDB.
+
+- Equipment and borrowers each support adding, viewing, editing, and deleting records. Loan history prevents deletion of referenced equipment or borrowers.
+- The equipment list supports text search and an availability filter. New Checkout records a borrower, item, signed-in staff member, and due date. The database prevents two active loans for the same item.
+- Returns lists open loans, includes an overdue filter, and makes returned equipment available again if it is in service. The application uses Chicago time for loan dates.
+- Staff accounts use hashed passwords. PHP checks each session before displaying or changing records. Write forms check a session token. The local VM demo uses HTTP. Use HTTPS before deploying for real users.
+
 ## Data Model
 
 ```mermaid
@@ -131,14 +140,29 @@ Finish borrower records, checkouts, returns, availability search, and the overdu
 
 Staff login and access checks are still missing. Anyone with access to the equipment pages can change inventory. The current VM site uses HTTP.
 
-## Running the current version
+## Setup
 
-1. Use Apache, PHP with `pdo_mysql`, and MariaDB.
-2. On a new database, import `database/schema.sql`. Do not rerun it over the existing VM tables.
-3. Optionally import `database/sample-data.sql` to add the example category and laptop.
-4. Create a MariaDB account named `equipment_app` on `localhost` with SELECT, INSERT, UPDATE, and DELETE permissions on `campus_equipment_checkout.*`.
-5. Copy the `equipment` folder into the web server document root, such as `/var/www/html/`.
-6. Copy `equipment/db.example.php` to `equipment/db.php` and replace `YOUR_PASSWORD` with the account's database password. The VM already has its working `db.php`; keep that file.
-7. Open `/equipment/` through the web server.
+1. Install Apache, PHP with `pdo_mysql`, and MariaDB. For a fresh database, import `database/schema.sql`. For demo inventory, import `database/sample-data.sql`. An existing Check-In 2 database already has the required tables.
+2. Create the local MariaDB account `equipment_app` with SELECT, INSERT, UPDATE, and DELETE privileges on `campus_equipment_checkout.*`.
+3. In a local checkout of this repo, copy `equipment/db.example.php` to `equipment/db.php` and enter the database password. On an existing VM, you can copy the current working `db.php` into the local checkout for the next step.
+4. From the repo root, create the first staff account in Bash. Replace the sample name and email. Enter a unique password when prompted.
 
-The PHP pages follow the separate-page PDO approach from the week 11 CRUD demo. The real `db.php` is excluded from Git so the database password is not published.
+   ```bash
+   read -rsp 'Staff password: ' staff_password
+   printf '\n'
+   printf '%s\n' "$staff_password" | php scripts/create-staff.php Demo Staff staff@example.test
+   unset staff_password
+   ```
+
+5. Deploy the contents of `equipment/` to the server's `equipment/` directory. Keep the working `db.php` there. Keep `scripts/` outside the web root. Open `/equipment/` and sign in with the account you just created.
+
+## Demo
+
+1. Sign in and demonstrate creating, reading, editing, and deleting a test equipment record.
+2. Create a test borrower, find it in the list, edit it, and delete it. Use a separate borrower for loan history.
+3. Check out an available item. Show it in Returns, confirm it disappears from Available only, record the return, then confirm the item is available again.
+4. Show the overdue filter using an active past-due loan in the demo database. Sign out and confirm a direct link to a protected page redirects to sign-in.
+
+## AI assistance
+
+ChatGPT helped draft PHP, SQL sample data, setup instructions, and the demo walkthrough.
