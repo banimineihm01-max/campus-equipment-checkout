@@ -29,17 +29,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Delete Equipment | University of Central Chicago</title>    <link rel="stylesheet" href="style.css">
+<head><meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"><title>Delete Equipment | University of Central Chicago</title>    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<?php require __DIR__ . '/nav.php'; ?>
+<?php $section = 'index'; require __DIR__ . '/nav.php'; ?>
+<main class="content">
     <h1>Delete Equipment</h1>
     <p>Delete <?= htmlspecialchars($item['name']) ?> (<?= htmlspecialchars($item['asset_tag']) ?>)?</p>
     <?php if ($error): ?><p><?= htmlspecialchars($error) ?></p><?php endif; ?>
-    <form method="post">
+    <form class="form-card" method="post">
         <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
-        <button type="submit">Delete Equipment</button>
+        <button class="danger" type="submit">Delete Equipment</button>
     </form>
     <p><a href="index.php">Back to Equipment List</a></p>
+</main>
 </body>
 </html>

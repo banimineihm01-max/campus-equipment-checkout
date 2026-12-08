@@ -65,14 +65,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $title ?> | University of Central Chicago</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<?php require __DIR__ . '/nav.php'; ?>
+<?php $section = 'index'; require __DIR__ . '/nav.php'; ?>
+<main class="content">
     <h1><?= $title ?></h1>
     <p><?= htmlspecialchars($error) ?></p>
-    <form method="post">
+    <form class="form-card" method="post">
         <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
         <p>
             <label>Name:
@@ -98,5 +100,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <button type="submit">Save Equipment</button>
     </form>
     <p><a href="index.php">Back to Equipment List</a></p>
+</main>
 </body>
 </html>

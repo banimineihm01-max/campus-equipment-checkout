@@ -63,12 +63,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title><?= e($title) ?></title><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"><title><?= e($title) ?></title><link rel="stylesheet" href="style.css"></head>
 <body>
-<?php require __DIR__ . '/nav.php'; ?>
+<?php $section = 'borrowers'; require __DIR__ . '/nav.php'; ?>
+<main class="content">
 <h1><?= e($title) ?></h1>
 <?php if ($error): ?><p role="alert"><?= e($error) ?></p><?php endif; ?>
-<form method="post">
+<form class="form-card" method="post">
     <input type="hidden" name="token" value="<?= e($_SESSION['token']) ?>">
     <?php if ($deleting): ?>
         <p>Delete <?= e($values['first_name'] . ' ' . $values['last_name']) ?> (<?= e($values['student_number']) ?>)?</p>
@@ -79,8 +81,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </label></p>
         <?php endforeach; ?>
     <?php endif; ?>
-    <button><?= $deleting ? 'Delete Borrower' : 'Save Borrower' ?></button>
+    <button class="<?= $deleting ? 'danger' : '' ?>"><?= $deleting ? 'Delete Borrower' : 'Save Borrower' ?></button>
     <a href="borrowers.php">Cancel</a>
 </form>
+</main>
 </body>
 </html>

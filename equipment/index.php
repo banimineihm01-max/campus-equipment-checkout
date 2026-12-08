@@ -30,22 +30,26 @@ try {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>University of Central Chicago Equipment Checkout</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<?php require __DIR__ . '/nav.php'; ?>
-    <h1>University of Central Chicago Equipment Checkout</h1>
-    <h2>Equipment List</h2>
-    <p><a href="create.php">Add Equipment</a></p>
-    <?php if ($error): ?><p><?= htmlspecialchars($error) ?></p><?php endif; ?>
+<?php $section = 'index'; require __DIR__ . '/nav.php'; ?>
+<main class="content">
+    <header class="page-header">
+        <h1>Equipment List</h1>
+        <a class="button" href="create.php">Add Equipment</a>
+    </header>
+    <?php if ($error): ?><p role="alert"><?= htmlspecialchars($error) ?></p><?php endif; ?>
 
-    <form method="get">
+    <form class="filters" method="get">
         <label>Search equipment <input name="q" value="<?= e($search) ?>"></label>
         <label><input type="checkbox" name="available" value="1" <?= $availableOnly ? 'checked' : '' ?>> Available only</label>
         <button>Search</button>
+        <?php if ($search !== '' || $availableOnly): ?><a href="index.php">Clear filters</a><?php endif; ?>
     </form>
-    <table border="1" cellpadding="8">
+    <div class="table-scroll"><table>
         <tr>
             <th>ID</th>
             <th>Asset Tag</th>
@@ -59,15 +63,16 @@ try {
                 <td><?= htmlspecialchars($item['asset_tag']) ?></td>
                 <td><?= htmlspecialchars($item['name']) ?></td>
                 <td><?= e($item['category']) ?></td>
-                <td><?= $item['on_loan'] ? 'Checked out' : ($item['service_status'] === 'in_service' ? 'Available' : e(ucfirst($item['service_status']))) ?></td>
+                <td><span class="badge <?= $item['on_loan'] ? 'on-loan' : ($item['service_status'] === 'in_service' ? 'available' : '') ?>"><?= $item['on_loan'] ? 'Checked out' : ($item['service_status'] === 'in_service' ? 'Available' : e(ucfirst($item['service_status']))) ?></span></td>
                 <td><a href="create.php?id=<?= (int) $item['equipment_id'] ?>">Edit</a>
-                    <a href="delete.php?id=<?= (int) $item['equipment_id'] ?>">Delete</a></td>
+                    <a class="delete-link" href="delete.php?id=<?= (int) $item['equipment_id'] ?>">Delete</a></td>
             </tr>
         <?php endforeach; ?>
-    </table>
+    </table></div>
 
     <?php if (!$equipment && !$error): ?>
         <p>No equipment matches.</p>
     <?php endif; ?>
+</main>
 </body>
 </html>

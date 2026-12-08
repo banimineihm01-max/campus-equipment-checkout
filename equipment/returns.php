@@ -58,18 +58,20 @@ try {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Returns | University of Central Chicago</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<?php require __DIR__ . '/nav.php'; ?>
+<?php $section = 'returns'; require __DIR__ . '/nav.php'; ?>
+<main class="content">
     <h1>Returns</h1>
     <p><a href="returns.php">All active loans</a> | <a href="returns.php?overdue=1">Overdue only</a></p>
     <p><a href="index.php">Back to Equipment List</a></p>
     <?php if ($message): ?><p><?= htmlspecialchars($message) ?></p><?php endif; ?>
     <?php if ($error): ?><p><?= htmlspecialchars($error) ?></p><?php endif; ?>
 
-    <table border="1" cellpadding="8">
+    <div class="table-scroll"><table>
         <tr>
             <th>Asset Tag</th>
             <th>Item</th>
@@ -99,10 +101,11 @@ try {
                 </td>
             </tr>
         <?php endforeach; ?>
-    </table>
+    </table></div>
 
     <?php if (!$loans && !$error): ?>
         <p>No equipment is currently checked out.</p>
     <?php endif; ?>
+</main>
 </body>
 </html>

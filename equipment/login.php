@@ -27,10 +27,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Staff sign-in</title><link rel="stylesheet" href="style.css"></head>
-<body>
-<h1>University of Central Chicago Equipment Checkout</h1>
-<h2>Staff sign-in</h2>
+<head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"><title>Staff sign-in</title><link rel="stylesheet" href="style.css"></head>
+<body class="login">
+<main class="login-card">
+<div class="brand"><span class="skyline-mark" aria-hidden="true"><span class="skyline"></span></span><span>University of<br>Central Chicago</span></div>
+<h1>Staff sign-in</h1>
 <?php if ($error): ?><p role="alert"><?= e($error) ?></p><?php endif; ?>
 <form method="post">
     <input type="hidden" name="token" value="<?= e($_SESSION['token']) ?>">
@@ -38,5 +40,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <p><label>Password <input type="password" name="password" autocomplete="current-password" required></label></p>
     <button>Sign in</button>
 </form>
+</main>
 </body>
 </html>

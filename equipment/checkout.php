@@ -56,15 +56,17 @@ try {
 ?>
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>New Checkout</title><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"><title>New Checkout</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<?php require __DIR__ . '/nav.php'; ?>
+<?php $section = 'checkout'; require __DIR__ . '/nav.php'; ?>
+<main class="content">
 <h1>New Checkout</h1>
 <?php if ($error): ?><p role="alert"><?= e($error) ?></p><?php endif; ?>
 <?php if (!$items): ?><p>No equipment is available.</p><?php endif; ?>
 <?php if (!$borrowers): ?><p><a href="borrower.php">Add a borrower</a> before starting a checkout.</p><?php endif; ?>
 <?php if ($items && $borrowers): ?>
-<form method="post">
+<form class="form-card" method="post">
     <input type="hidden" name="token" value="<?= e($_SESSION['token']) ?>">
     <p><label>Equipment <select name="equipment_id" required>
         <option value="">Choose an item</option>
@@ -82,5 +84,6 @@ try {
     <button>Check Out</button>
 </form>
 <?php endif; ?>
+</main>
 </body>
 </html>

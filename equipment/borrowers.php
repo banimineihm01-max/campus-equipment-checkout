@@ -12,13 +12,14 @@ try {
 ?>
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Borrowers</title><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"><title>Borrowers</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<?php require __DIR__ . '/nav.php'; ?>
-<h1>Borrowers</h1>
+<?php $section = 'borrowers'; require __DIR__ . '/nav.php'; ?>
+<main class="content">
+<header class="page-header"><h1>Borrowers</h1><a class="button" href="borrower.php">Add Borrower</a></header>
 <?php if ($error): ?><p role="alert"><?= e($error) ?></p><?php endif; ?>
-<p><a href="borrower.php">Add Borrower</a></p>
-<table>
+<div class="table-scroll"><table>
 <tr><th>Student Number</th><th>Name</th><th>Email</th><th>Phone</th><th>Actions</th></tr>
 <?php foreach ($borrowers as $row): ?>
 <tr>
@@ -27,10 +28,11 @@ try {
     <td><?= e($row['email']) ?></td>
     <td><?= e($row['phone'] ?? '') ?></td>
     <td><a href="borrower.php?id=<?= (int) $row['borrower_id'] ?>">Edit</a>
-        <a href="borrower.php?id=<?= (int) $row['borrower_id'] ?>&amp;delete=1">Delete</a></td>
+        <a class="delete-link" href="borrower.php?id=<?= (int) $row['borrower_id'] ?>&amp;delete=1">Delete</a></td>
 </tr>
 <?php endforeach; ?>
-</table>
+</table></div>
 <?php if (!$borrowers && !$error): ?><p>No borrowers yet.</p><?php endif; ?>
+</main>
 </body>
 </html>
