@@ -156,6 +156,13 @@ Staff login and access checks are still missing. Anyone with access to the equip
 
 5. Deploy the contents of `equipment/` to the server's `equipment/` directory. Keep the working `db.php` there. Keep `scripts/` outside the web root. Open `/equipment/` and sign in with the account you just created.
 
+## Staff sign-in
+
+1. Open `http://ucc.test/equipment/login.php` on the demo PC. If you use a different VM address, open `/equipment/login.php` on that address.
+2. Enter `staff@example.test` in **Email** for the demo account, or use the email you chose in Setup step 4.
+3. Enter the password set when the account was created. For the existing class demo, get the password from the project team.
+4. Click **Sign in** to open the Equipment page.
+
 ## Demo
 
 1. Sign in and demonstrate creating, reading, editing, and deleting a test equipment record.
